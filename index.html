@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bamog Farm Limited | Growing Fresh, Delivering Quality</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #2d5a27;
+            --secondary: #8b5a2b;
+            --light: #f9fbf9;
+            --dark: #1a1a1a;
+            --white: #ffffff;
+            --shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: var(--light);
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Navbar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 0;
+            z-index: 1000;
+            transition: 0.4s;
+        }
+
+        .navbar.scrolled {
+            background: var(--white);
+            padding: 10px 0;
+            box-shadow: var(--shadow);
+        }
+
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            text-decoration: none;
+            color: var(--white);
+            font-family: 'Montserrat', sans-serif;
+            transition: 0.3s;
+        }
+
+        .navbar.scrolled .logo {
+            color: var(--primary);
+        }
+
+        .logo span { color: #a4c639; }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li a {
+            text-decoration: none;
+            color: var(--white);
+            margin-left: 30px;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .navbar.scrolled .nav-links li a {
+            color: var(--dark);
+        }
+
+        .nav-links li a:hover { color: var(--secondary) !important; }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
+                        url('https://images.unsplash.com/photo-1523348837708-15d4a09cfac2?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
+        }
+
+        .hero h1 { font-size: 4rem; margin-bottom: 20px; font-family: 'Montserrat', sans-serif; }
+        .hero p { font-size: 1.2rem; max-width: 600px; margin: 0 auto 30px; }
+
+        /* Buttons */
+        .btn {
+            padding: 12px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s all;
+            display: inline-block;
+            margin: 10px;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary { background: var(--primary); color: var(--white); }
+        .btn-secondary { border: 2px solid var(--white); color: var(--white); background: transparent; }
+        .btn:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+
+        /* Sections */
+        section { padding: 100px 0; }
+        .section-title { text-align: center; margin-bottom: 50px; font-size: 2.5rem; color: var(--primary); }
+
+        /* About Section */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-img img { width: 100%; border-radius: 20px; box-shadow: var(--shadow); }
+
+        /* Product Grid */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background: var(--white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: 0.3s;
+        }
+
+        .product-card:hover { transform: translateY(-10px); }
+        .product-card img { width: 100%; height: 250px; object-fit: cover; }
+        .p-info { padding: 25px; }
+        .btn-sm { background: none; border: 1px solid var(--primary); color: var(--primary); padding: 8px 20px; border-radius: 5px; cursor: pointer; transition: 0.3s; }
+        .btn-sm:hover { background: var(--primary); color: var(--white); }
+
+        /* Contact Section */
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        form { display: flex; flex-direction: column; gap: 15px; }
+        input, textarea {
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            outline: none;
+            font-family: inherit;
+        }
+
+        .map-placeholder { background: #eee; padding: 30px; border-radius: 15px; }
+        .mock-map { height: 200px; background: #ddd; display: flex; align-items: center; justify-content: center; margin-top: 20px; border-radius: 10px; }
+
+        footer { background: var(--dark); color: var(--white); text-align: center; padding: 40px 0; margin-top: 50px; }
+
+        /* Mobile Menu */
+        .hamburger { display: none; cursor: pointer; }
+        .hamburger span { display: block; width: 25px; height: 3px; background: var(--white); margin: 5px; transition: 0.3s; }
+
+        @media (max-width: 768px) {
+            .about-grid, .contact-wrapper { grid-template-columns: 1fr; }
+            .hero h1 { font-size: 2.5rem; }
+            .nav-links { display: none; }
+            .hamburger { display: block; }
+            .navbar.scrolled .hamburger span { background: var(--dark); }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="container">
+            <a href="#" class="logo">Bamog<span>Farm</span></a>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#products">Products</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <section id="home" class="hero">
+        <div class="hero-content container">
+            <h1>Growing Fresh. <br>Delivering Quality.</h1>
+            <p>Experience the essence of nature with Bamog Farm Limited, where sustainable practices meet premium agricultural excellence.</p>
+            <div class="hero-btns">
+                <a href="#products" class="btn btn-primary">Explore Products</a>
+                <a href="#contact" class="btn btn-secondary">Contact Us</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-img">
+                    <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=800&q=80" alt="Sustainable Farming">
+                </div>
+                <div class="about-text">
+                    <h2>Our Roots</h2>
+                    <p>Bamog Farm Limited is dedicated to bridging the gap between nature and your table. We utilize cutting-edge sustainable methods to ensure every harvest is as healthy as it is delicious.</p>
+                    <div style="margin-top: 20px;">
+                        <h3 style="color: var(--primary);">Our Mission</h3>
+                        <p>To provide organic, nutrient-dense food while preserving our planet's soil health for future generations.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="products" class="products">
+        <div class="container">
+            <h2 class="section-title">Our Premium Produce</h2>
+            <div class="product-grid">
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1566385270613-5f1b68fb3e15?auto=format&fit=crop&w=500&q=80" alt="Vegetables">
+                    <div class="p-info">
+                        <h3>Fresh Vegetables</h3>
+                        <p>Crisp, vibrant, and pesticide-free greens harvested daily from our fields.</p>
+                        <button class="btn-sm">Learn More</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1610832958506-aa56368176cf?auto=format&fit=crop&w=500&q=80" alt="Fruits">
+                    <div class="p-info">
+                        <h3>Organic Fruits</h3>
+                        <p>Sweet, seasonal fruits grown naturally to preserve their full nutritional profile.</p>
+                        <button class="btn-sm">Learn More</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1548550023-2bdb3c5beed7?auto=format&fit=crop&w=500&q=80" alt="Poultry">
+                    <div class="p-info">
+                        <h3>Poultry Products</h3>
+                        <p>High-quality, free-range poultry and fresh eggs delivered straight to you.</p>
+                        <button class="btn-sm">Learn More</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="container">
+            <h2 class="section-title">Get In Touch</h2>
+            <div class="contact-wrapper">
+                <form id="contactForm">
+                    <input type="text" id="name" placeholder="Full Name" required>
+                    <input type="email" id="email" placeholder="Email Address" required>
+                    <textarea id="message" rows="5" placeholder="Your Message" required></textarea>
+                    <button type="submit" class="btn btn-primary">Send Message</button>
+                </form>
+                <div class="map-placeholder">
+                    <p><i class="fas fa-map-marker-alt" style="color: var(--primary); margin-right: 10px;"></i> 123 Harvest Lane, Green Valley</p>
+                    <p><i class="fas fa-phone" style="color: var(--primary); margin-right: 10px;"></i> +1 (234) 567-890</p>
+                    <div class="mock-map">
+                        <p>Google Maps Placeholder</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Bamog Farm Limited. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Sticky Navbar Effect
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile Hamburger Menu Toggle
+        const hamburger = document.querySelector('.hamburger');
+        const navLinks = document.querySelector('.nav-links');
+
+        hamburger.addEventListener('click', () => {
+            navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+            if(navLinks.style.display === 'flex') {
+                navLinks.style.flexDirection = 'column';
+                navLinks.style.position = 'absolute';
+                navLinks.style.top = '70px';
+                navLinks.style.left = '0';
+                navLinks.style.width = '100%';
+                navLinks.style.background = '#fff';
+                navLinks.style.padding = '20px';
+                // Update link colors for mobile menu visibility
+                document.querySelectorAll('.nav-links li a').forEach(a => a.style.color = '#1a1a1a');
+            }
+        });
+
+        // Contact Form Validation Logic
+        const contactForm = document.getElementById('contactForm');
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const message = document.getElementById('message').value;
+
+            if(name && email && message) {
+                alert(`Thank you, ${name}! We have received your message and will contact you at ${email} shortly.`);
+                contactForm.reset();
+            } else {
+                alert("Please ensure all fields are filled correctly.");
+            }
+        });
+
+        // Smooth Scrolling for all internal links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
